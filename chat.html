@@ -1,0 +1,39 @@
+
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Chat · Fajar AI Tools</title><link rel="stylesheet" href="styles.css" /></head>
+<body>
+  <div class="container">
+    <a href="index.html">← Back</a>
+    <h2>ChatGPT (Demo)</h2>
+    <p>یہ پیج frontend تیار کرتا ہے — API key شامل کرکے حقیقی چیٹ بنائیں۔ نیچے مثال دی گئی ہے۔</p>
+
+    <div style="margin-top:18px;">
+      <textarea id="prompt" placeholder="سوال لکھیں..." style="width:100%;height:120px;padding:12px;border-radius:8px"></textarea>
+      <button id="sendBtn" style="margin-top:8px;padding:10px 14px;border-radius:8px;background:#06b6d4;border:none;color:#042">Send</button>
+    </div>
+
+    <div id="chatArea" style="margin-top:18px;"></div>
+
+    <h4>Instructions (Integrate API)</h4>
+    <ol>
+      <li>Server-side: محفوظ طریقے سے OpenAI یا دوسری AI API key رکھیں (Never put key in client).</li>
+      <li>Frontend send kare /api/chat endpoint to server and server will call OpenAI.</li>
+      <li>میں example server code بھی دے سکتا ہوں (Node/Flask).</li>
+    </ol>
+  </div>
+
+<script>
+document.getElementById('sendBtn').addEventListener('click', async ()=>{
+  const prompt = document.getElementById('prompt').value.trim();
+  if(!prompt) return alert('سوال لکھیں');
+  const chatArea = document.getElementById('chatArea');
+  const userDiv = document.createElement('div'); userDiv.textContent = 'You: ' + prompt; userDiv.style.marginTop='8px';
+  chatArea.appendChild(userDiv);
+  const botDiv = document.createElement('div'); botDiv.textContent = 'AI: (Demo reply) — integrate server API to get real answers.'; botDiv.style.marginTop='6px'; botDiv.style.color='#9aa4b2';
+  chatArea.appendChild(botDiv);
+  // Replace above with fetch('/api/chat', {method:'POST', body: JSON...}) to call backend.
+});
+</script>
+</body>
+</html>
